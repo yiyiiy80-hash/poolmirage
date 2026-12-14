@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolMirage — Is that Stellar liquidity real?</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">🌊 PoolMirage</div>
+  <p class="tag">Is that Stellar liquidity real — or a mirage? An auditable risk agent for Stellar AMM pools.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Pick a pool</h2>
+    <div class="row" id="featured"></div>
+    <div class="row">
+      <select id="network"><option value="mainnet">Mainnet (read-only)</option><option value="testnet">Testnet</option></select>
+      <input id="poolId" placeholder="Paste a 64-hex liquidity pool id…" size="44">
+      <button id="analyzeBtn">Analyze pool</button>
+    </div>
+    <div class="row">
+      <input id="search" placeholder="Search recent pools by asset code (e.g. USDC)…">
+      <button id="searchBtn" class="ghost">Browse pools</button>
+    </div>
+    <div id="poolList"></div>
+    <p class="muted" id="status"></p>
+  </section>
+
+  <section class="card hidden" id="report">
+    <h2>2 · Mirage report</h2>
+    <div class="scoreWrap">
+      <div class="score" id="scoreNum">–</div>
+      <div>
+        <div class="verdict" id="verdict"></div>
+        <p id="pairLine" class="muted"></p>
+        <p id="advice"></p>
+      </div>
+    </div>
+    <div id="factors"></div>
+    <h3>Slippage ladder (selling asset A)</h3>
+    <table id="ladder"><thead><tr><th>% of reserve</th><th>You sell</th><th>You get</th><th>Price impact</th></tr></thead><tbody></tbody></table>
+    <p class="muted" id="metaLine"></p>
+  </section>
+
+  <section class="card hidden" id="agentCard">
+    <h2>3 · Ask the agent before you trade</h2>
+    <div class="row">
+      <label>Trade size (asset A) <input id="amountIn" type="number" min="0" step="any" value="1000"></label>
+      <label>Max price impact % <input id="maxImpact" type="number" min="0.1" step="0.1" value="1"></label>
+      <button id="decideBtn">Get decision</button>
+    </div>
+    <div id="decision"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Prove it on Stellar testnet</h2>
+    <p>Creates two ephemeral testnet accounts, issues a test asset, seeds a real
+       XLM/POOL liquidity pool and swaps through it. Every transaction hash is
+       shown so anyone can verify on Horizon / Stellar Expert. Testnet only —
+       no real funds, no wallet connection, secrets never leave server memory.</p>
+    <label class="approve"><input type="checkbox" id="approve">
+      I approve running this testnet demo now.</label>
+    <div class="row"><button id="demoBtn" disabled>Run approved testnet demo</button></div>
+    <div id="demoOut"></div>
+  </section>
+</main>
+<footer class="muted">PoolMirage · MIT · Data: Stellar Horizon · Scores are heuristics, not financial advice.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

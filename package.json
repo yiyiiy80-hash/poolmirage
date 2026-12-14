@@ -1,0 +1,24 @@
+{
+  "name": "poolmirage",
+  "version": "1.0.0",
+  "description": "PoolMirage \u2014 auditable liquidity-risk agent for Stellar AMM pools. Is that liquidity real, or a mirage?",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "analyze": "node scripts/analyze.js",
+    "demo:testnet": "node scripts/testnet-demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
